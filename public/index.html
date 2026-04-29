@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 토론 챗봇 (학생용)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="glass-panel" id="login-panel">
+    <h1>AI 토론 챗봇</h1>
+    <p style="text-align: center; margin-bottom: 2rem;">자신의 이름과 역할을 선택하고 토론을 시작하세요.</p>
+    
+    <div class="auth-container">
+      <h3 style="margin-bottom: 0;">1. 이름 선택</h3>
+      <select id="student-name">
+        <option value="">이름을 선택하세요</option>
+      </select>
+      
+      <h3 style="margin-bottom: 0;">2. 역할 선택</h3>
+      <select id="student-role">
+        <option value="">역할을 선택하세요</option>
+        <option value="찬성">찬성</option>
+        <option value="반대">반대</option>
+      </select>
+      
+      <button id="start-btn" style="margin-top: 1rem; padding: 1rem; font-size: 1.2rem;">토론 시작하기</button>
+    </div>
+  </div>
+
+  <div class="glass-panel" id="debate-panel" style="display: none;">
+    <div class="debate-header">
+      <div>
+        <h2 id="topic-display" style="margin: 0; font-size: 1.5rem; color: var(--primary);">토론 주제</h2>
+        <p id="role-display" style="margin: 0;"></p>
+      </div>
+      <div class="timer" id="timer-display">00:00</div>
+    </div>
+    
+    <div class="chat-box" id="chat-box">
+      <!-- Messages will appear here -->
+    </div>
+    
+    <div class="input-area" id="input-area">
+      <button id="help-btn" class="help-btn" title="도움이 필요할 때 누르세요">힌트 (3/3)</button>
+      <input type="text" id="chat-input" placeholder="여기에 주장을 입력하세요..." autocomplete="off">
+      <button id="send-btn">전송</button>
+    </div>
+  </div>
+
+  <div class="glass-panel" id="result-panel" style="display: none;">
+    <h1>토론 종료</h1>
+    <p style="text-align: center;">AI 챗봇이 당신의 토론을 평가했습니다.</p>
+    <div id="scoring-content" class="scoring-result">
+      평가 결과를 불러오는 중입니다...
+    </div>
+  </div>
+
+  <script src="student.js"></script>
+</body>
+</html>
